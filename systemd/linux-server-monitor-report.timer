@@ -1,0 +1,11 @@
+[Unit]
+Description=Linux Server Health Monitoring - daily report
+
+[Timer]
+OnCalendar=*-*-* 06:00:00
+Persistent=true
+RandomizedDelaySec=10min
+Unit=linux-server-monitor-report.service
+
+[Install]
+WantedBy=timers.target

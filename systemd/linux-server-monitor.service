@@ -1,0 +1,40 @@
+# Linux Server Health Monitoring - scheduled monitoring run
+# Installed by install.sh (paths/user are substituted at install time).
+# Exit codes 1-3 mean WARNING/CRITICAL/UNKNOWN findings, not a unit failure;
+# findings are delivered through the alert channels.
+
+[Unit]
+Description=Linux Server Health Monitoring - monitoring checks
+Documentation=file:///opt/linux-server-monitor/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=lsmonitor
+Group=lsmonitor
+ExecStart=/opt/linux-server-monitor/main.sh --all --quiet
+SuccessExitStatus=1 2 3
+TimeoutStartSec=300
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+# Hardening: read-only system, writable data directories only.
+# NOTE: NoNewPrivileges=yes prevents sudo, so ENABLE_AUTO_RECOVERY cannot
+# restart services from this unit; see docs/CONFIGURATION.md (auto-recovery).
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log/linux-server-monitor /var/lib/linux-server-monitor
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0027

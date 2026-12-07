@@ -1,0 +1,15 @@
+# Runs linux-server-monitor.service every MONITOR_INTERVAL seconds.
+# install.sh substitutes OnUnitActiveSec with the configured interval.
+
+[Unit]
+Description=Linux Server Health Monitoring - periodic checks
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=300s
+AccuracySec=30s
+RandomizedDelaySec=15s
+Unit=linux-server-monitor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,6 @@
+# ShellCheck configuration for linux-server-monitor
+# Follow `source` statements; paths are resolved from the script's directory
+# and from the project root.
+external-sources=true
+source-path=SCRIPTDIR
+source-path=SCRIPTDIR/..

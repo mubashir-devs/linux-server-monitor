@@ -1,0 +1,34 @@
+# Scheduled backup. Runs as the unprivileged service account with only the
+# CAP_DAC_READ_SEARCH capability (read any file), instead of full root.
+# The rest of the file system stays read-only.
+
+[Unit]
+Description=Linux Server Health Monitoring - scheduled backup
+Documentation=file:///opt/linux-server-monitor/README.md
+
+[Service]
+Type=oneshot
+User=lsmonitor
+Group=lsmonitor
+ExecStart=/opt/linux-server-monitor/main.sh --backup --quiet
+# 1 = backup completed with warnings (e.g. files changed while reading)
+SuccessExitStatus=1
+TimeoutStartSec=6h
+Nice=15
+IOSchedulingClass=idle
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log/linux-server-monitor /var/lib/linux-server-monitor /var/backups/linux-server-monitor
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+UMask=0077

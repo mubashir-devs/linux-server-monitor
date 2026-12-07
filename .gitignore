@@ -1,0 +1,13 @@
+# Runtime data (kept as empty directories)
+logs/*
+!logs/.gitkeep
+reports/*
+!reports/.gitkeep
+backups/*
+!backups/.gitkeep
+data/*
+!data/.gitkeep
+
+# Secrets must never be committed
+config/secrets.conf
+*.new

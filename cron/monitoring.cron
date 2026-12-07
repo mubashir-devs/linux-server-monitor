@@ -1,0 +1,18 @@
+# /etc/cron.d/linux-server-monitor - Linux Server Health Monitoring
+#
+# Alternative to the systemd timers (use one or the other, not both).
+# install.sh substitutes the installation path, the service account and the
+# monitoring interval. Overlapping runs are prevented by flock inside main.sh
+# (a run that finds the lock held exits with code 75 and does nothing).
+#
+# Backups run as the unprivileged account: files it cannot read (e.g.
+# /etc/shadow) are skipped and reported. For complete /etc backups prefer the
+# systemd backup timer, which grants only CAP_DAC_READ_SEARCH.
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# m   h  dom mon dow  user       command
+*/5   *  *   *   *    lsmonitor  /opt/linux-server-monitor/main.sh --all --quiet >/dev/null 2>&1
+0     6  *   *   *    lsmonitor  /opt/linux-server-monitor/main.sh --report --cleanup --quiet >/dev/null 2>&1
+30    2  *   *   *    lsmonitor  /opt/linux-server-monitor/main.sh --backup --quiet >/dev/null 2>&1

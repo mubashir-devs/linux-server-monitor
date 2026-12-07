@@ -1,0 +1,4 @@
+Filesystem     Type     1B-blocks        Used   Available Capacity Mounted on
+/dev/sda2      ext4  100000000000 95000000000  5000000000      95% /
+/dev/sda3      ext4  100000000000 55000000000 45000000000      55% /data
+/dev/sda4      ext4  100000000000 84000000000 16000000000      84% /var

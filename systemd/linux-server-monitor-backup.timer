@@ -1,0 +1,11 @@
+[Unit]
+Description=Linux Server Health Monitoring - daily backup
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+RandomizedDelaySec=15min
+Unit=linux-server-monitor-backup.service
+
+[Install]
+WantedBy=timers.target

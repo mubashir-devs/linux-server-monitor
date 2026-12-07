@@ -1,0 +1,6 @@
+Filesystem      Inodes   IUsed   IFree IUse% Mounted on
+/dev/sda2      6000000 5700000  300000   95% /
+/dev/sda1            0       0       0     - /boot/efi
+/dev/sda3      6000000   60000 5940000    1% /data
+/dev/sda4      6000000   60000 5940000    1% /var
+/dev/sdb1      6000000   60000 5940000    1% /mnt/my data

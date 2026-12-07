@@ -1,0 +1,18 @@
+Dec  7 10:00:01 web01 sshd[1201]: Failed password for invalid user admin from 203.0.113.5 port 52211 ssh2
+Dec  7 10:00:03 web01 sshd[1201]: Failed password for root from 203.0.113.5 port 52213 ssh2
+Dec  7 10:00:05 web01 sshd[1202]: Invalid user test from 203.0.113.9 port 40000
+Dec  7 10:01:00 web01 sudo: pam_unix(sudo:auth): authentication failure; logname=bob uid=1000 euid=0 tty=/dev/pts/0 ruser=bob rhost=  user=bob
+Dec  7 10:02:00 web01 kernel: [12345.678] Out of memory: Killed process 4242 (java) total-vm:8000000kB
+Dec  7 10:02:01 web01 kernel: [12345.700] oom-kill:constraint=CONSTRAINT_NONE,task=java,pid=4242
+Dec  7 10:03:00 web01 kernel: [12400.100] blk_update_request: I/O error, dev sdb, sector 123456
+Dec  7 10:03:01 web01 kernel: [12400.101] EXT4-fs error (device sdb1): ext4_find_entry:1455: inode #2: comm ls: reading directory lblock 0
+Dec  7 10:04:00 web01 systemd[1]: Failed to start Nginx web server.
+Dec  7 10:04:01 web01 systemd[1]: nginx.service: Failed with result 'exit-code'.
+Dec  7 10:05:00 web01 app[999]: ERROR connecting to db with password=SuperSecret123 and token: abcd1234efgh5678
+Dec  7 10:05:01 web01 app[999]: request failed Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U
+Dec  7 10:05:02 web01 app[999]: fetching https://deploy:hunter2pass@git.example.com/repo.git failed
+Dec  7 10:05:03 web01 app[999]: api_key=0123456789abcdef0123456789abcdef rejected
+Dec  7 10:06:00 web01 gnome-shell[2000]: libinput error: event6 - Touchpad: kernel bug: Touch jump detected and discarded.
+Dec  7 10:07:00 web01 cron[500]: WARNING: job took longer than expected
+Dec  7 10:08:00 web01 kernel: e1000e: eth0 NIC Link is Down
+Dec  7 10:09:00 web01 nginx[700]: error: upstream timed out

@@ -1,0 +1,30 @@
+# Daily report generation and housekeeping (log rotation, retention).
+
+[Unit]
+Description=Linux Server Health Monitoring - daily report and cleanup
+Documentation=file:///opt/linux-server-monitor/README.md
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=lsmonitor
+Group=lsmonitor
+ExecStart=/opt/linux-server-monitor/main.sh --report --cleanup --quiet
+SuccessExitStatus=1 2 3
+TimeoutStartSec=900
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/log/linux-server-monitor /var/lib/linux-server-monitor /var/backups/linux-server-monitor
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+UMask=0027
